@@ -1,0 +1,43 @@
+name: mp-dhcp
+
+prefix: ""
+topology:
+  defaults:
+    kind: nokia_sros
+  kinds:
+    nokia_sros:
+      image: vr-sros:24.10.R3
+      type: sr-1
+      license: ../sros-license24.txt
+  nodes:
+    pe1:
+    dhcp1:
+      kind: linux
+      image: docker.cloudsmith.io/isc/docker/kea-dhcp4:2.7.5
+      binds:
+        - dhcp/config:/etc/kea
+        - dhcp/supervisor:/etc/supervisor/conf.d
+      exec:
+        - ifconfig eth1 172.16.100.2
+        - ifconfig eth1 netmask 255.255.255.0
+        - ip route del default
+        - ip route add default via 172.16.100.1
+      cmd: sh -c "echo 'waiting for 60 seconds' && sleep 60 && kea-dhcp4 -c /etc/kea/kea-dhcp4.conf"
+    dhcp2:
+      kind: linux
+      image: docker.cloudsmith.io/isc/docker/kea-dhcp4:2.7.5
+      binds:
+        - dhcp2/config:/etc/kea
+        - dhcp2/supervisor:/etc/supervisor/conf.d
+      exec:
+        - ifconfig eth1 172.17.100.2
+        - ifconfig eth1 netmask 255.255.255.0
+        - ip route del default
+        - ip route add default via 172.17.100.1
+      cmd: sh -c "echo 'waiting for 60 seconds' && sleep 60 && kea-dhcp4 -c /etc/kea/kea-dhcp4.conf"
+    client1:
+      kind: linux
+  links:
+    - endpoints: ["pe1:eth6","client1:eth1"]
+    - endpoints: ["pe1:eth1","dhcp1:eth1"]
+    - endpoints: ["pe1:eth2","dhcp2:eth1"]

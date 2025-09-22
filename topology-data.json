@@ -1,0 +1,256 @@
+{
+  "name": "mp-dhcp",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-dd048eb470dd",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "mtu": 1500,
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "client1": {
+      "index": "0",
+      "shortname": "client1",
+      "longname": "client1",
+      "fqdn": "client1.mp-dhcp.io",
+      "group": "",
+      "labdir": "/root/saju/clab-mp-dhcp/client1",
+      "kind": "linux",
+      "image": "multitool-gobgp:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-dd048eb470dd",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/root/saju/clab-mp-dhcp/client1",
+        "clab-node-longname": "client1",
+        "clab-node-name": "client1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/root/saju/mp-dhcp.yml",
+        "containerlab": "mp-dhcp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 22,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 443,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 80,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "dhcp1": {
+      "index": "1",
+      "shortname": "dhcp1",
+      "longname": "dhcp1",
+      "fqdn": "dhcp1.mp-dhcp.io",
+      "group": "",
+      "labdir": "/root/saju/clab-mp-dhcp/dhcp1",
+      "kind": "linux",
+      "image": "docker.cloudsmith.io/isc/docker/kea-dhcp4:2.7.5",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-dd048eb470dd",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/root/saju/clab-mp-dhcp/dhcp1",
+        "clab-node-longname": "dhcp1",
+        "clab-node-name": "dhcp1",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/root/saju/mp-dhcp.yml",
+        "containerlab": "mp-dhcp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 67,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 67,
+          "protocol": "udp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8000,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8001,
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "dhcp2": {
+      "index": "2",
+      "shortname": "dhcp2",
+      "longname": "dhcp2",
+      "fqdn": "dhcp2.mp-dhcp.io",
+      "group": "",
+      "labdir": "/root/saju/clab-mp-dhcp/dhcp2",
+      "kind": "linux",
+      "image": "docker.cloudsmith.io/isc/docker/kea-dhcp4:2.7.5",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-dd048eb470dd",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/root/saju/clab-mp-dhcp/dhcp2",
+        "clab-node-longname": "dhcp2",
+        "clab-node-name": "dhcp2",
+        "clab-node-type": "",
+        "clab-owner": "root",
+        "clab-topo-file": "/root/saju/mp-dhcp.yml",
+        "containerlab": "mp-dhcp"
+      },
+      "port-bindings": [
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8000,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 8001,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 67,
+          "protocol": "tcp"
+        },
+        {
+          "host-ip": "",
+          "host-port": 0,
+          "port": 67,
+          "protocol": "udp"
+        }
+      ]
+    },
+    "pe1": {
+      "index": "3",
+      "shortname": "pe1",
+      "longname": "pe1",
+      "fqdn": "pe1.mp-dhcp.io",
+      "group": "",
+      "labdir": "/root/saju/clab-mp-dhcp/pe1",
+      "kind": "nokia_sros",
+      "image": "vr-sros:24.10.R3",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-dd048eb470dd",
+        "clab-node-group": "",
+        "clab-node-kind": "nokia_sros",
+        "clab-node-lab-dir": "/root/saju/clab-mp-dhcp/pe1",
+        "clab-node-longname": "pe1",
+        "clab-node-name": "pe1",
+        "clab-node-type": "sr-1",
+        "clab-owner": "root",
+        "clab-topo-file": "/root/saju/mp-dhcp.yml",
+        "containerlab": "mp-dhcp"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "a": {
+        "node": "pe1",
+        "interface": "eth6",
+        "mac": "aa:c1:ab:fd:c2:a6",
+        "peer": "z"
+      },
+      "z": {
+        "node": "client1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:dd:de:45",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "pe1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:c9:a8:85",
+        "peer": "z"
+      },
+      "z": {
+        "node": "dhcp1",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:28:9e:f8",
+        "peer": "a"
+      }
+    },
+    {
+      "a": {
+        "node": "pe1",
+        "interface": "eth2",
+        "mac": "aa:c1:ab:06:1d:f2",
+        "peer": "z"
+      },
+      "z": {
+        "node": "dhcp2",
+        "interface": "eth1",
+        "mac": "aa:c1:ab:da:51:23",
+        "peer": "a"
+      }
+    }
+  ]
+}

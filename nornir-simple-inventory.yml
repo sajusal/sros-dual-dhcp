@@ -1,0 +1,21 @@
+---
+client1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.5
+dhcp1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
+dhcp2:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.6
+pe1:
+    username: admin
+    password: admin
+    platform: nokia_sros
+    hostname: 172.20.20.4
